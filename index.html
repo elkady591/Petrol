@@ -106,6 +106,10 @@ h1{font-family:var(--f-display);font-weight:700;font-size:22px;margin:0}
 .kml b{font-size:18px;color:var(--ink);font-weight:700}
 .pricebar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
 .pricebar button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:6px 12px;font-size:13px}
+.fprices{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:8px}
+.fprices>div{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}
+.fprices .fb{margin:0}
+.fprices b{font-size:18px;font-weight:700;white-space:nowrap}.fprices small{font-size:11px;font-weight:500;color:var(--muted);margin-inline-start:3px}
 .priceedit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;margin-top:10px}
 .priceedit input{flex:1;min-width:0}
 .fb{display:inline-block;font-style:normal;font-weight:800;font-size:12.5px;line-height:1;padding:3px 8px;border-radius:999px;margin-inline-start:4px;vertical-align:1px;letter-spacing:.2px;font-family:var(--f-num,inherit)}
@@ -562,9 +566,10 @@ html{padding-top:0}
     <div class="zlab" id="zlab"></div>
     <div class="kml"><span>يعني</span><b class="n" id="gkml">—</b><span>كم لكل لتر</span></div>
     <div class="pricebar">
-      <span>سعر اللتر دلوقتي: <b id="pricev">—</b></span>
+      <span>سعر اللتر دلوقتي</span>
       <button type="button" id="priceBtn">تعديل</button>
     </div>
+    <div class="fprices" id="pricev"></div>
     <div class="priceedit" id="priceEdit" hidden>
       <label><span>بنزين <i class="fb f92">92</i></span><input type="number" id="price" step="0.01" min="0" inputmode="decimal"></label><label><span>بنزين <i class="fb f95">95</i></span><input type="number" id="price95" step="0.01" min="0" inputmode="decimal"></label>
       <button class="btn pri" type="button" id="savePrice">حفظ</button>
@@ -1002,7 +1007,7 @@ function render(){
   const opts=periodOptions(); if(!opts.some(o=>o[0]===period))period='all';
   $('periods').innerHTML=opts.map(([k,l])=>`<button type="button" aria-pressed="${k===period}" data-p="${k}">${l}</button>`).join('');
   const car=curCar(),{rows,s,spent,liters}=stats(current);
-  $('pricev').innerHTML=car?`${fuelI('92')} <span class="n">${fmt(carPrice(car,'92'),2)}</span> · ${fuelI('95')} <span class="n">${fmt(carPrice(car,'95'),2)}</span> جنيه`:'—';
+  $('pricev').innerHTML=car?['92','95'].map(f=>`<div>${fuelI(f)}<b class="n">${fmt(carPrice(car,f),2)}<small>جنيه</small></b></div>`).join(''):'';
 
   // gauge
   if(s){const v=s.l100,[cls,txt]=band(v,car),p=Math.min(Math.max((v-G_MIN)/(G_MAX-G_MIN),0),1);
@@ -1327,11 +1332,10 @@ function renderTL(){
           <span class="r1"><b>قراءة عداد · <span class="n">${fmt(i.odo,0)}</span> كم</b></span>
           <span class="r2"><span>${niceY(i.date)}</span>${Number.isFinite(sinceFill(car.id))?`<span><span class="n">${fmt(sinceFill(car.id),0)}</span> كم من آخر تفويلة</span>`:''}</span></button>`;return}
       if(i.k==='f'){const r=i.r,tags=[];
-        if(r.fuel)tags.push(`<span class="tag">بنزين ${fuelI(r.fuel)}</span>`);
         tags.push(Number.isFinite(r.km)?`<span class="tag"><span class="n">${fmt(r.km,0)}</span> كم</span>`:'<span class="tag">أول قراءة</span>');
         if(r.seg){const b=band(r.l100,car)[0];tags.push(`<span class="tag ${b}"><span class="n">${fmt(r.l100)}</span> ل/100 · ${RATE[b]}</span>`,`<span class="tag"><span class="n">${fmt(r.epk,2)}</span> ج/كم</span>`)}
         h+=`<button class="tli" type="button" data-ef="${esc(r.id)}"><span class="dot f">${pumpSvg}</span>
-          <span class="r1"><b>تفويلة · <span class="n">${fmt(r.liters,1)}</span> لتر</b><span class="m">${money(r.money)} ج</span></span>
+          <span class="r1"><b>تفويلة · <span class="n">${fmt(r.liters,1)}</span> لتر${r.fuel?' '+fuelI(r.fuel):''}</b><span class="m">${money(r.money)} ج</span></span>
           <span class="r2"><span>${niceY(r.date)} · عداد <span class="n">${fmt(r.odo,0)}</span></span><span>${r.full?'فُل تانك':'مش فُل تانك'}</span></span>
           <span class="tags">${tags.join('')}</span></button>`}
       else{const s=i.s;
@@ -1903,7 +1907,7 @@ $('importFile').onchange=$('wImport').onchange=async e=>{const f=e.target.files[
 const EN={
   'قراءة عداد':'Odometer reading','حدّث العداد':'Update odometer','امسح القراءة':'Delete reading','قراءة عداد ·':'Odometer reading ·',
   'القراءة بتحدّث آخر عداد ومواعيد الصيانة بس، وملهاش دعوة بالاستهلاك أو المصاريف. ولما تسجّل تفويلة أو صيانة بعدها، بتختفي من السجل لوحدها.':'A reading only updates the odometer and service reminders; it has nothing to do with consumption or spending. Once you log a fill-up or service past it, it drops off the log by itself.',
-  'آخر عداد في السجل':'Last odometer in the log','سعر بنزين 92 (جنيه)':'Gasoline 92 price (EGP)','سعر بنزين 95 (جنيه)':'Gasoline 95 price (EGP)','البنزين':'Gasoline','بيمشي تقريبًا':'Range, roughly','تملاه بـ':'Fill it for','اكتب قراءة العداد.':'Enter the odometer reading.','التاريخ ده لسه ما جاش.':'That date is in the future.','العداد اتحدّث':'Odometer updated','كم من آخر تفويلة':'km since last fill-up','مشيت':'Driven','من حوالي':'of about',
+  'آخر عداد في السجل':'Last odometer in the log','سعر اللتر دلوقتي':'Price per liter now','سعر بنزين 92 (جنيه)':'Gasoline 92 price (EGP)','سعر بنزين 95 (جنيه)':'Gasoline 95 price (EGP)','البنزين':'Gasoline','بيمشي تقريبًا':'Range, roughly','تملاه بـ':'Fill it for','اكتب قراءة العداد.':'Enter the odometer reading.','التاريخ ده لسه ما جاش.':'That date is in the future.','العداد اتحدّث':'Odometer updated','كم من آخر تفويلة':'km since last fill-up','مشيت':'Driven','من حوالي':'of about',
   // main screen
   'دفتر البنزين':'Fuel Log','الإعدادات':'Settings','العربية':'Car','الفترة':'Period','متوسط الاستهلاك':'Average consumption','أرقام الفترة':'Period numbers',
   'كل الفترة':'All time','آخر 30 يوم':'Last 30 days','آخر 3 شهور':'Last 3 months','السنة دي':'This year','السنة اللي فاتت':'Last year',
