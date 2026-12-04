@@ -1508,7 +1508,7 @@ $('carForm').onsubmit=e=>{
   if(!(price>0))return fail('اكتب سعر اللتر.');
   if(!(good>0)||!(bad>good))return fail('حد «عالي» لازم يكون أكبر من حد «كويس».');
   if(carEdit)Object.assign(cars.find(c=>c.id===carEdit),{name,price,p95,good,bad,u:Date.now()});
-  else{const id='c'+Date.now().toString(36);cars.push({id,name,price,p95,fv:1,good,bad,u:Date.now(),order:Math.max(0,...cars.map(c=>c.order||0))+1,maint:[]});current=id;ls('car',id);sel=openId=null}
+  else{const id='c'+Date.now().toString(36);cars.push({id,name,price,p95,fv:2,good,bad,u:Date.now(),order:Math.max(0,...cars.map(c=>c.order||0))+1,maint:[]});current=id;ls('car',id);sel=openId=null}
   if(!save())return;render();
   if(cars.length===1&&!carEdit)closeS();else openSettings();   // first car from the welcome card → straight to the app
   toast(carEdit?'العربية اتعدّلت':'العربية اتضافت');
@@ -1765,8 +1765,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
 const oldFuel=pr=>Math.abs(pr-24)<.005?'95':Math.abs(pr-22.25)<.005?'92':'';
 function normalize(d){
   // cars from before the 92/95 split: 95 starts at 24, and a price of 24 (a 95 fill-up used to overwrite it) goes back to 22.25 for 92
-  d.cars.forEach(c=>{if(!c.fv){if(!(Number(c.p95)>0))c.p95=24;if(Number(c.price)===24)c.price=22.25;c.fv=1}});
-  const cs=d.cars.map(c=>({id:String(c.id),name:String(c.name||'عربية'),price:Number(c.price)||0,p95:Number(c.p95)>0?Number(c.p95):0,fv:1,order:Number(c.order)||0,good:Number(c.good)||9,bad:Number(c.bad)||12,u:Number(c.u)||0,prefs:c.prefs&&typeof c.prefs==='object'?c.prefs:{},odoR:c.odoR&&Number(c.odoR.odo)>0?{odo:Number(c.odoR.odo),date:String(c.odoR.date||'')}:null,
+  d.cars.forEach(c=>{if(!c.fv){if(!(Number(c.p95)>0))c.p95=24;if(Number(c.price)===24)c.price=22.25;c.fv=1}
+    // undo that for a car whose last fill-up was at 24 (a 95 car): its price goes back to 24 as it was
+    if(c.fv<2){const lf=(Array.isArray(d.fills)?d.fills:[]).filter(f=>f.car===c.id).sort((x,y)=>x.odo-y.odo).at(-1);if(lf&&Number(lf.price)===24&&Number(c.price)===22.25)c.price=24;c.fv=2}});
+  const cs=d.cars.map(c=>({id:String(c.id),name:String(c.name||'عربية'),price:Number(c.price)||0,p95:Number(c.p95)>0?Number(c.p95):0,fv:2,order:Number(c.order)||0,good:Number(c.good)||9,bad:Number(c.bad)||12,u:Number(c.u)||0,prefs:c.prefs&&typeof c.prefs==='object'?c.prefs:{},odoR:c.odoR&&Number(c.odoR.odo)>0?{odo:Number(c.odoR.odo),date:String(c.odoR.date||'')}:null,
     maint:Array.isArray(c.maint)?c.maint.map(m=>({id:String(m.id),name:String(m.name),every:Number(m.every)||0,last:Number(m.last)||0,months:Number(m.months)||0,lastDate:m.lastDate?String(m.lastDate):''})).filter(m=>m.every>0||m.months>0):[]}));
   const fs=(Array.isArray(d.fills)?d.fills:[]).map(f=>{const c=cs.find(c=>c.id===f.car);if(!c)return null;
     return {id:String(f.id),car:c.id,date:String(f.date),odo:Number(f.odo),money:Number(f.money),price:Number(f.price)>0?Number(f.price):c.price,fuel:f.fuel==='92'||f.fuel==='95'?f.fuel:oldFuel(f.price),full:f.full!==false,u:Number(f.u)||0}}).filter(Boolean);
