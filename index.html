@@ -564,7 +564,7 @@ html{padding-top:0}
       <button type="button" id="priceBtn">تعديل</button>
     </div>
     <div class="priceedit" id="priceEdit" hidden>
-      <label><span><svg class="fi" style="color:#2E8B57"><use href="#i-drop"/></svg>بنزين 92</span><input type="number" id="price" step="0.01" min="0" inputmode="decimal"></label><label><span><svg class="fi" style="color:#CC4436"><use href="#i-drop"/></svg>بنزين 95</span><input type="number" id="price95" step="0.01" min="0" inputmode="decimal"></label>
+      <label><span><svg class="fi" style="color:#7C93A6"><use href="#i-drop"/></svg>بنزين 92</span><input type="number" id="price" step="0.01" min="0" inputmode="decimal"></label><label><span><svg class="fi" style="color:#E0A21A"><use href="#i-drop"/></svg>بنزين 95</span><input type="number" id="price95" step="0.01" min="0" inputmode="decimal"></label>
       <button class="btn pri" type="button" id="savePrice">حفظ</button>
       <p class="hint">السعر الجديد هيتطبق على التفويلات الجاية بس، والقديمة بتفضل بسعرها.</p>
     </div>
@@ -911,7 +911,7 @@ const BRANDS=[
 const brandIcon=name=>{const b=BRANDS.find(([re])=>re.test(name||''));return b?b[1]:''};
 const curCar=()=>cars.find(c=>c.id===current);
 // two fuels per car: 92 uses the car's price, 95 its own second price (24 until set)
-const fuelI=f=>`<svg class="fi" style="color:${f==='95'?'#CC4436':'#2E8B57'}"><use href="#i-drop"/></svg>`;
+const fuelI=f=>`<svg class="fi" style="color:${f==='95'?'#E0A21A':'#7C93A6'}"><use href="#i-drop"/></svg>`;
 const carPrice=(c,f)=>f==='95'?(c.p95>0?c.p95:24):c.price;
 let fuel='92';
 const fillsOf=id=>fills.filter(f=>f.car===id).sort((a,b)=>a.odo-b.odo);
