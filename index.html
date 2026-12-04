@@ -107,7 +107,8 @@ h1{font-family:var(--f-display);font-weight:700;font-size:22px;margin:0}
 .pricebar{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
 .pricebar button{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:6px 12px;font-size:13px}
 .priceedit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%;margin-top:10px}
-.priceedit input{flex:1}
+.priceedit input{flex:1;min-width:0}
+.priceedit label{flex:1;display:flex;align-items:center;gap:6px;font-weight:600;font-size:13px;min-width:0}
 .priceedit .hint{flex-basis:100%;margin:0}
 
 /* stats */
@@ -557,11 +558,11 @@ html{padding-top:0}
     <div class="zlab" id="zlab"></div>
     <div class="kml"><span>يعني</span><b class="n" id="gkml">—</b><span>كم لكل لتر</span></div>
     <div class="pricebar">
-      <span>سعر اللتر دلوقتي: <b class="n" id="pricev">—</b> جنيه</span>
+      <span>سعر اللتر دلوقتي: <b id="pricev">—</b></span>
       <button type="button" id="priceBtn">تعديل</button>
     </div>
     <div class="priceedit" id="priceEdit" hidden>
-      <input type="number" id="price" step="0.01" min="0" inputmode="decimal" aria-label="سعر اللتر">
+      <label>بنزين 92<input type="number" id="price" step="0.01" min="0" inputmode="decimal"></label><label>بنزين 95<input type="number" id="price95" step="0.01" min="0" inputmode="decimal"></label>
       <button class="btn pri" type="button" id="savePrice">حفظ</button>
       <p class="hint">السعر الجديد هيتطبق على التفويلات الجاية بس، والقديمة بتفضل بسعرها.</p>
     </div>
@@ -673,6 +674,7 @@ html{padding-top:0}
   <h3 id="fsh"><b id="fshT" style="font-weight:600">تفويلة جديدة</b> <span id="shcar"></span></h3>
   <form class="form" id="fillForm" novalidate>
     <label class="full">التاريخ<input type="date" id="fDate"></label>
+    <div class="full mrow"><span>البنزين</span><div class="seg mini" id="fFuel" style="--cols:2"><button type="button" data-f="92"></button><button type="button" data-f="95"></button></div></div>
     <label>العداد (كم)<input type="number" id="fOdo" inputmode="numeric" min="0" step="1"></label>
     <label>سعر اللتر (جنيه)<input type="number" id="fPrice" inputmode="decimal" min="0" step="0.01"></label>
     <div class="full mrow"><span>سجّل بـ</span><div class="seg mini" id="fMode" style="--cols:2"><button type="button" data-m="money">المبلغ</button><button type="button" data-m="liters">اللترات</button></div></div>
@@ -736,7 +738,8 @@ html{padding-top:0}
   <h3 id="csh">عربية</h3>
   <form class="form" id="carForm" novalidate>
     <label class="full">الاسم<input type="text" id="cName" maxlength="30" autocomplete="off"></label>
-    <label class="full">سعر اللتر دلوقتي (جنيه)<input type="number" id="cPrice" inputmode="decimal" min="0" step="0.01"></label>
+    <label>سعر بنزين 92 (جنيه)<input type="number" id="cPrice" inputmode="decimal" min="0" step="0.01"></label>
+    <label>سعر بنزين 95 (جنيه)<input type="number" id="cPrice95" inputmode="decimal" min="0" step="0.01"></label>
     <label>«كويس» لو أقل من<input type="number" id="cGood" inputmode="decimal" min="0" step="0.5"></label>
     <label>«عالي» من<input type="number" id="cBad" inputmode="decimal" min="0" step="0.5"></label>
     <p class="hint full">الحدود دي باللتر لكل 100 كم، وهي اللي بتحدد لون العداد والتفويلات. كل عربية ليها طبيعتها.</p>
@@ -904,6 +907,9 @@ const BRANDS=[
 ];
 const brandIcon=name=>{const b=BRANDS.find(([re])=>re.test(name||''));return b?b[1]:''};
 const curCar=()=>cars.find(c=>c.id===current);
+// two fuels per car: 92 uses the car's price, 95 its own second price (24 until set)
+const carPrice=(c,f)=>f==='95'?(c.p95>0?c.p95:24):c.price;
+let fuel='92';
 const fillsOf=id=>fills.filter(f=>f.car===id).sort((a,b)=>a.odo-b.odo);
 const servicesOf=id=>services.filter(s=>s.car===id).sort((a,b)=>b.date.localeCompare(a.date)||b.odo-a.odo);
 const svTotal=s=>s.parts+s.labor;
@@ -950,7 +956,7 @@ function renderTank(car){
   const t=car&&tankEst(car.id);$('tank').hidden=!t;if(!t)return;
   const row=(l,v,u)=>`<div><span class="hl">${l}</span><span class="v"><span class="n">${v}</span><small>${u}</small></span></div>`;
   $('tank').innerHTML=`<div class="tv"><span class="l">فُل تانك</span><b class="n" dir="ltr">~${fmt(t.cap,0)}</b><small>لتر</small></div>
-    <div class="halves">${row('بيمشي تقريبًا',Number.isFinite(t.range)?fmt(Math.round(t.range/10)*10,0):'—','كم')}${row('تملاه بـ',fmt(Math.round(t.cap*car.price/5)*5,0),'ج')}</div>
+    <div class="halves">${row('بيمشي تقريبًا',Number.isFinite(t.range)?fmt(Math.round(t.range/10)*10,0):'—','كم')}${row('تملاه بـ',fmt(Math.round(t.cap*(fillsOf(car.id).at(-1)||car).price/5)*5,0),'ج')}</div>
     <p class="nt">على أساس أكبر تفويلة لحد دلوقتي (${niceY(t.big.date)}). الرقم بيدقّ كل ما تفوّل والتانك قرب يخلص.</p>`;
 }
 function stats(id,inRange=inPeriod){
@@ -991,7 +997,7 @@ function render(){
   const opts=periodOptions(); if(!opts.some(o=>o[0]===period))period='all';
   $('periods').innerHTML=opts.map(([k,l])=>`<button type="button" aria-pressed="${k===period}" data-p="${k}">${l}</button>`).join('');
   const car=curCar(),{rows,s,spent,liters}=stats(current);
-  $('pricev').textContent=car?fmt(Number(car.price),2):'—';
+  $('pricev').innerHTML=car?`بنزين 92 <span class="n">${fmt(carPrice(car,'92'),2)}</span> · بنزين 95 <span class="n">${fmt(carPrice(car,'95'),2)}</span> جنيه`:'—';
 
   // gauge
   if(s){const v=s.l100,[cls,txt]=band(v,car),p=Math.min(Math.max((v-G_MIN)/(G_MAX-G_MIN),0),1);
@@ -1316,6 +1322,7 @@ function renderTL(){
           <span class="r1"><b>قراءة عداد · <span class="n">${fmt(i.odo,0)}</span> كم</b></span>
           <span class="r2"><span>${niceY(i.date)}</span>${Number.isFinite(sinceFill(car.id))?`<span><span class="n">${fmt(sinceFill(car.id),0)}</span> كم من آخر تفويلة</span>`:''}</span></button>`;return}
       if(i.k==='f'){const r=i.r,tags=[];
+        if(r.fuel)tags.push(`<span class="tag">بنزين ${r.fuel}</span>`);
         tags.push(Number.isFinite(r.km)?`<span class="tag"><span class="n">${fmt(r.km,0)}</span> كم</span>`:'<span class="tag">أول قراءة</span>');
         if(r.seg){const b=band(r.l100,car)[0];tags.push(`<span class="tag ${b}"><span class="n">${fmt(r.l100)}</span> ل/100 · ${RATE[b]}</span>`,`<span class="tag"><span class="n">${fmt(r.epk,2)}</span> ج/كم</span>`)}
         h+=`<button class="tli" type="button" data-ef="${esc(r.id)}"><span class="dot f">${pumpSvg}</span>
@@ -1397,13 +1404,15 @@ function openFill(id){
   const car=curCar();if(!car){openSettings();return}
   const f=id?fills.find(x=>x.id===id):null;editId=f?f.id:null;
   $('fshT').textContent=f?'تعديل تفويلة':'تفويلة جديدة';$('shcar').textContent=car.name;$('addBtn').textContent=f?'احفظ التعديل':'سجّل';
-  $('fDate').value=f?f.date:today();$('fOdo').value=f?f.odo:'';$('fPrice').value=f?f.price:car.price;$('fFull').checked=f?f.full:true;
+  $('fDate').value=f?f.date:today();$('fOdo').value=f?f.odo:'';fuel=f?(f.fuel||''):((fillsOf(car.id).at(-1)||{}).fuel||'92');$('fPrice').value=f?f.price:carPrice(car,fuel);paintFuel(car);$('fFull').checked=f?f.full:true;
   $('fAmt').value='';setMode(f?'money':mode);if(f)$('fAmt').value=f.money;
   const last=fillsOf(current).at(-1);$('fOdo').placeholder=last?String(last.odo+1):'';
   $('fDel').hidden=!f;$('fDel').className='btn del';$('fDel').textContent='امسح التفويلة';
   $('err').hidden=true;openS('fillSheet');live();
   if(!f)setTimeout(()=>$('fOdo').focus(),250);
 }
+function paintFuel(car){$('fFuel').querySelectorAll('button').forEach(b=>{b.textContent=`بنزين ${b.dataset.f} · ${fmt(carPrice(car,b.dataset.f),2)}`;b.setAttribute('aria-pressed',b.dataset.f===fuel)})}
+$('fFuel').onclick=e=>{const b=e.target.closest('[data-f]'),car=curCar();if(!b||!car)return;fuel=b.dataset.f;$('fPrice').value=carPrice(car,fuel);paintFuel(car);live()};
 function live(){
   if(!$('fillSheet').classList.contains('on'))return;
   const v=readForm(),L=v.price>0&&v.money>0?v.money/v.price:NaN;
@@ -1431,13 +1440,13 @@ $('fillForm').onsubmit=e=>{
   if(!v.date||!(v.odo>0)||!(v.money>0))return fail(`اكتب التاريخ والعداد و${mode==='liters'?'اللترات':'المبلغ'}.`);
   if(!(v.price>0))return fail('اكتب سعر اللتر.');
   if(fillsOf(current).some(f=>f.odo===v.odo&&f.id!==editId))return fail('في تفويلة متسجلة بنفس قراءة العداد.');
-  const rec={car:current,date:v.date,odo:v.odo,money:r2(v.money),price:v.price,full:v.full,u:Date.now()},wasEdit=!!editId;
+  const rec={car:current,date:v.date,odo:v.odo,money:r2(v.money),price:v.price,fuel,full:v.full,u:Date.now()},wasEdit=!!editId;
   if(editId)Object.assign(fills.find(f=>f.id===editId),rec);
   else{rec.id='f'+Date.now().toString(36);fills.push(rec)}
   // the newest fill's price becomes the car's current price
   let msg=wasEdit?'اتعدّلت':'اتسجّلت';
   const newest=fillsOf(current).at(-1);
-  if(newest&&newest.odo===v.odo&&v.price!==car.price){car.price=v.price;car.u=Date.now();msg+=` · سعر اللتر بقى ${fmt(v.price,2)}`}
+  if(newest&&newest.odo===v.odo&&v.price!==carPrice(car,fuel||'92')){if(fuel==='95')car.p95=v.price;else car.price=v.price;car.u=Date.now();msg+=` · سعر اللتر بقى ${fmt(v.price,2)}`}
   if(!save())return;
   editId=null;if(!wasEdit)openId=null;armed=null;closeS();render();toast(msg);
 };
@@ -1455,7 +1464,7 @@ function renderSettings(){
   const sy=styNow();$('stySeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sty===sy));
   [['pal1',PAL1],['pal2',PAL2]].forEach(([key,list])=>{const cur=palGet(list,key)[0];
     $(key+'Seg').innerHTML=list.map(([k,c])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}" aria-label="${PAL_N[k]}" style="--c:${c}"></button>`).join('');$(key+'Name').textContent=PAL_N[cur]});
-  $('carList').innerHTML=cars.map(c=>`<button class="crow" type="button" data-car="${esc(c.id)}"><span><b>${brandIcon(c.name)}${esc(c.name)}</b><span>سعر اللتر <span class="n">${fmt(c.price,2)}</span> · كويس تحت <span class="n">${fmt(c.good,1)}</span> · عالي من <span class="n">${fmt(c.bad,1)}</span></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>`).join('');
+  $('carList').innerHTML=cars.map(c=>`<button class="crow" type="button" data-car="${esc(c.id)}"><span><b>${brandIcon(c.name)}${esc(c.name)}</b><span>بنزين 92 <span class="n">${fmt(c.price,2)}</span> · بنزين 95 <span class="n">${fmt(carPrice(c,'95'),2)}</span> · كويس تحت <span class="n">${fmt(c.good,1)}</span> · عالي من <span class="n">${fmt(c.bad,1)}</span></span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>`).join('');
   $('cmpSec').hidden=cars.length<2;renderSync();
   $('langSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===LANG));
   $('laySeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lay===layout));
@@ -1479,18 +1488,18 @@ $('cmpTo').onchange=()=>{cmpTo=$('cmpTo').value;renderCompare()};
 function openCar(id){
   const c=id?cars.find(x=>x.id===id):null;carEdit=c?c.id:null;armedCar=null;
   $('csh').textContent=c?'تعديل العربية':'عربية جديدة';
-  $('cName').value=c?c.name:'';$('cPrice').value=c?c.price:(curCar()?curCar().price:'');$('cGood').value=c?c.good:9;$('cBad').value=c?c.bad:12;
+  $('cName').value=c?c.name:'';$('cPrice').value=c?c.price:(curCar()?curCar().price:'');$('cPrice95').value=c?carPrice(c,'95'):(curCar()?carPrice(curCar(),'95'):24);$('cGood').value=c?c.good:9;$('cBad').value=c?c.bad:12;
   $('cErr').hidden=true;$('cDel').hidden=!c||cars.length<2;$('cDel').className='btn del';$('cDel').textContent='امسح العربية';
   openS('carSheet');if(!c)setTimeout(()=>$('cName').focus(),250);
 }
 $('carForm').onsubmit=e=>{
   e.preventDefault();const fail=t=>{$('cErr').textContent=t;$('cErr').hidden=false};
-  const name=$('cName').value.trim(),price=Number($('cPrice').value),good=Number($('cGood').value),bad=Number($('cBad').value);
+  const name=$('cName').value.trim(),price=Number($('cPrice').value),p95=Number($('cPrice95').value)>0?Number($('cPrice95').value):0,good=Number($('cGood').value),bad=Number($('cBad').value);
   if(!name)return fail('اكتب اسم العربية.');
   if(!(price>0))return fail('اكتب سعر اللتر.');
   if(!(good>0)||!(bad>good))return fail('حد «عالي» لازم يكون أكبر من حد «كويس».');
-  if(carEdit)Object.assign(cars.find(c=>c.id===carEdit),{name,price,good,bad,u:Date.now()});
-  else{const id='c'+Date.now().toString(36);cars.push({id,name,price,good,bad,u:Date.now(),order:Math.max(0,...cars.map(c=>c.order||0))+1,maint:[]});current=id;ls('car',id);sel=openId=null}
+  if(carEdit)Object.assign(cars.find(c=>c.id===carEdit),{name,price,p95,good,bad,u:Date.now()});
+  else{const id='c'+Date.now().toString(36);cars.push({id,name,price,p95,good,bad,u:Date.now(),order:Math.max(0,...cars.map(c=>c.order||0))+1,maint:[]});current=id;ls('car',id);sel=openId=null}
   if(!save())return;render();
   if(cars.length===1&&!carEdit)closeS();else openSettings();   // first car from the welcome card → straight to the app
   toast(carEdit?'العربية اتعدّلت':'العربية اتضافت');
@@ -1733,9 +1742,9 @@ $('alerts').onclick=e=>{
   const b=e.target.closest('[data-bk]');if(!b)return;
   if(b.dataset.bk==='now')doBackup();else{meta.snooze=Date.now();store();render()}
 };
-$('priceBtn').onclick=()=>{const p=$('priceEdit');p.hidden=!p.hidden;if(!p.hidden){$('price').value=curCar()?.price??'';$('price').focus()}};
-$('savePrice').onclick=()=>{const p=Number($('price').value),car=curCar();if(!car||!(p>0))return;
-  car.price=p;car.u=Date.now();if(save()){render();$('priceEdit').hidden=true;toast('السعر اتحفظ للتفويلات الجاية')}};
+$('priceBtn').onclick=()=>{const p=$('priceEdit');p.hidden=!p.hidden;if(!p.hidden){const c=curCar();$('price').value=c?carPrice(c,'92'):'';$('price95').value=c?carPrice(c,'95'):'';$('price').focus()}};
+$('savePrice').onclick=()=>{const p=Number($('price').value),p5=Number($('price95').value),car=curCar();if(!car||!(p>0)||!(p5>0))return;
+  car.price=p;car.p95=p5;car.u=Date.now();if(save()){render();$('priceEdit').hidden=true;toast('السعر اتحفظ للتفويلات الجاية')}};
 $('fab').onclick=()=>openFill(null);
 $('setBtn').onclick=openSettings;
 $('scrim').onclick=closeS;
@@ -1744,10 +1753,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
 // ---- storage (data lives on this phone) ----
 // v1 data had one price per car and no full/partial flag: old fills take the car's price and count as full tanks.
 function normalize(d){
-  const cs=d.cars.map(c=>({id:String(c.id),name:String(c.name||'عربية'),price:Number(c.price)||0,order:Number(c.order)||0,good:Number(c.good)||9,bad:Number(c.bad)||12,u:Number(c.u)||0,prefs:c.prefs&&typeof c.prefs==='object'?c.prefs:{},odoR:c.odoR&&Number(c.odoR.odo)>0?{odo:Number(c.odoR.odo),date:String(c.odoR.date||'')}:null,
+  const cs=d.cars.map(c=>({id:String(c.id),name:String(c.name||'عربية'),price:Number(c.price)||0,p95:Number(c.p95)>0?Number(c.p95):0,order:Number(c.order)||0,good:Number(c.good)||9,bad:Number(c.bad)||12,u:Number(c.u)||0,prefs:c.prefs&&typeof c.prefs==='object'?c.prefs:{},odoR:c.odoR&&Number(c.odoR.odo)>0?{odo:Number(c.odoR.odo),date:String(c.odoR.date||'')}:null,
     maint:Array.isArray(c.maint)?c.maint.map(m=>({id:String(m.id),name:String(m.name),every:Number(m.every)||0,last:Number(m.last)||0,months:Number(m.months)||0,lastDate:m.lastDate?String(m.lastDate):''})).filter(m=>m.every>0||m.months>0):[]}));
   const fs=(Array.isArray(d.fills)?d.fills:[]).map(f=>{const c=cs.find(c=>c.id===f.car);if(!c)return null;
-    return {id:String(f.id),car:c.id,date:String(f.date),odo:Number(f.odo),money:Number(f.money),price:Number(f.price)>0?Number(f.price):c.price,full:f.full!==false,u:Number(f.u)||0}}).filter(Boolean);
+    return {id:String(f.id),car:c.id,date:String(f.date),odo:Number(f.odo),money:Number(f.money),price:Number(f.price)>0?Number(f.price):c.price,fuel:f.fuel==='92'||f.fuel==='95'?f.fuel:'',full:f.full!==false,u:Number(f.u)||0}}).filter(Boolean);
   const sv=(Array.isArray(d.services)?d.services:[]).map(s=>{const c=cs.find(c=>c.id===s.car);if(!c)return null;
     return {id:String(s.id),car:c.id,date:String(s.date),odo:Number(s.odo)||0,name:String(s.name||''),parts:Number(s.parts)||0,labor:Number(s.labor)||0,notes:String(s.notes||''),kind:s.kind==='acc'?'acc':['mt','per','rep'].includes(s.kind)?'mt':'',lifeKm:Number(s.lifeKm)||0,lifeMo:Number(s.lifeMo)||0,u:Number(s.u)||0}}).filter(Boolean);
   const td=(Array.isArray(d.todos)?d.todos:[]).map(t=>{const c=cs.find(c=>c.id===t.car);if(!c)return null;
@@ -1885,7 +1894,7 @@ $('importFile').onchange=$('wImport').onchange=async e=>{const f=e.target.files[
 const EN={
   'قراءة عداد':'Odometer reading','حدّث العداد':'Update odometer','امسح القراءة':'Delete reading','قراءة عداد ·':'Odometer reading ·',
   'القراءة بتحدّث آخر عداد ومواعيد الصيانة بس، وملهاش دعوة بالاستهلاك أو المصاريف. ولما تسجّل تفويلة أو صيانة بعدها، بتختفي من السجل لوحدها.':'A reading only updates the odometer and service reminders; it has nothing to do with consumption or spending. Once you log a fill-up or service past it, it drops off the log by itself.',
-  'آخر عداد في السجل':'Last odometer in the log','بيمشي تقريبًا':'Range, roughly','تملاه بـ':'Fill it for','اكتب قراءة العداد.':'Enter the odometer reading.','التاريخ ده لسه ما جاش.':'That date is in the future.','العداد اتحدّث':'Odometer updated','كم من آخر تفويلة':'km since last fill-up','مشيت':'Driven','من حوالي':'of about',
+  'آخر عداد في السجل':'Last odometer in the log','سعر بنزين 92 (جنيه)':'Gasoline 92 price (EGP)','سعر بنزين 95 (جنيه)':'Gasoline 95 price (EGP)','البنزين':'Gasoline','بيمشي تقريبًا':'Range, roughly','تملاه بـ':'Fill it for','اكتب قراءة العداد.':'Enter the odometer reading.','التاريخ ده لسه ما جاش.':'That date is in the future.','العداد اتحدّث':'Odometer updated','كم من آخر تفويلة':'km since last fill-up','مشيت':'Driven','من حوالي':'of about',
   // main screen
   'دفتر البنزين':'Fuel Log','الإعدادات':'Settings','العربية':'Car','الفترة':'Period','متوسط الاستهلاك':'Average consumption','أرقام الفترة':'Period numbers',
   'كل الفترة':'All time','آخر 30 يوم':'Last 30 days','آخر 3 شهور':'Last 3 months','السنة دي':'This year','السنة اللي فاتت':'Last year',
@@ -1975,6 +1984,7 @@ const EN_RX=[
   [/^(كم|شهر|شهور) · آخر مرة (.+)$/,(m,u,d)=>`${T(u)} · last ${d}`],[/^التعديلات لسه ما اترفعتش على GitHub: (.+)\.$/,(m,e)=>`Changes not uploaded to GitHub yet: ${T(e)}.`],
   [/^آخر نسخة: (.+) \(من$/,'Last backup: $1 ('],[/^(?:يوم|أيام)\)\. بياناتك .+$/,'days ago). '+BK],[/^آخر نسخة: (.+) \(النهارده\)\. بياناتك .+$/,'Last backup: $1 (today). '+BK],
   [/^على أساس أكبر تفويلة لحد دلوقتي \((.+)\)\. الرقم .+$/,'Based on your biggest fill-up so far ($1). It gets more accurate whenever you fill up with the tank nearly empty.'],
+  [/^(· )?بنزين (92|95)( · [\d.,]+)?$/,'$1Gasoline $2$3'],[/^· بنزين (92|95)$/,'· Gasoline $1'],
   [/^العداد اتحدّث · ([\d.,]+) كم من آخر تفويلة$/,'Odometer updated · $1 km since last fill-up'],
   [/^القراءة لازم تبقى أكبر من آخر عداد متسجّل \(([\d.,]+) كم\)\.$/,'The reading must be higher than the last logged odometer ($1 km).'],
   [/^(.+)\.$/,(m,e)=>EN[e]?EN[e]+'.':m]   // an error message with a full stop added
