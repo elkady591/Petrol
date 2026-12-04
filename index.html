@@ -1411,7 +1411,7 @@ function openFill(id){
   $('err').hidden=true;openS('fillSheet');live();
   if(!f)setTimeout(()=>$('fOdo').focus(),250);
 }
-function paintFuel(car){$('fFuel').querySelectorAll('button').forEach(b=>{b.textContent=`بنزين ${b.dataset.f} · ${fmt(carPrice(car,b.dataset.f),2)}`;b.setAttribute('aria-pressed',b.dataset.f===fuel)})}
+function paintFuel(car){$('fFuel').querySelectorAll('button').forEach(b=>{b.textContent=`بنزين ${b.dataset.f}`;b.setAttribute('aria-pressed',b.dataset.f===fuel)})}
 $('fFuel').onclick=e=>{const b=e.target.closest('[data-f]'),car=curCar();if(!b||!car)return;fuel=b.dataset.f;$('fPrice').value=carPrice(car,fuel);paintFuel(car);live()};
 function live(){
   if(!$('fillSheet').classList.contains('on'))return;
