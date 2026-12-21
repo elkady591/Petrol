@@ -1107,7 +1107,9 @@ function mtPerKm(id,s){
     const days=Math.min(L.km?L.km/kd:Infinity,L.mo?L.mo*30.44:Infinity),life=(Number.isFinite(days)?days:365)*DAY;
     const st=new Date(x.date).getTime(),ov=Math.min(st+life,b)-Math.max(st,a);
     if(ov>0)tot+=svTotal(x)*ov/life});
-  return tot/s.km;
+  // divide by the km the car drives on average in that many days, not the km it happened to drive:
+  // a quiet month shouldn't make maintenance look dearer per km (for all time the two are the same)
+  const pd=(b-a)/DAY;return pd>0?tot/(pd*kd):tot/s.km;
 }
 function renderMx(){
   const sv=servicesOf(current).filter(s=>inPeriod(s.date)),tot=sum(sv,svTotal);
