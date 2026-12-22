@@ -631,7 +631,7 @@ html{padding-top:0}
   <button type="button" data-tab="hist"><span><svg><use href="#i-list"/></svg></span>السجل</button>
   <button type="button" data-tab="rep"><span><svg><use href="#i-chart"/></svg></span>التقارير</button>
   <button type="button" class="tfab" id="tFab" aria-label="إضافة"><svg><use href="#i-plus"/></svg></button>
-  <button type="button" data-tab="rem"><span><svg><use href="#i-bell"/></svg></span>التذكيرات</button>
+  <button type="button" data-tab="rem"><span><svg><use href="#i-bell"/></svg></span>الصيانة</button>
   <button type="button" data-tab="todo"><span><svg><use href="#i-todo"/></svg></span>المهام</button>
 </nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1748,7 +1748,7 @@ $('alerts').onclick=e=>{
     if(layout==='tl'){tab='rem';ls('tab',tab);applyLayout();render();scrollTo(0,0)}else{render();$('mtCard').scrollIntoView({behavior:'smooth',block:'center'})}return}
   const hd=e.target.closest('[data-mthide]');
   if(hd){let h={};try{h=JSON.parse(localStorage.getItem('mtHide'))||{}}catch(_){}if(Array.isArray(h.ids))h={};
-    h[hd.dataset.mthide]={at:Date.now(),st:hd.dataset.st};ls('mtHide',JSON.stringify(h));renderAlerts();toast('اتخفى، والميعاد لسه في التذكيرات');return}
+    h[hd.dataset.mthide]={at:Date.now(),st:hd.dataset.st};ls('mtHide',JSON.stringify(h));renderAlerts();toast('اتخفى، والميعاد لسه في الصيانة');return}
   if(e.target.closest('[data-sy]')){sync();return}
   const b=e.target.closest('[data-bk]');if(!b)return;
   if(b.dataset.bk==='now')doBackup();else{meta.snooze=Date.now();store();render()}
@@ -1981,7 +1981,7 @@ const EN={
   'المهام':'To-do','الزيارة الجاية':'Next visit','في الزيارة الجاية':'In the next visit','عاوز أعملها':'To do','مهمة جديدة':'New task','عاوز تعمل إيه؟':'What do you want to do?','زوّد':'Add','خلصت':'Done','قدّمها':'Move up','التصنيف':'Category','صيانة':'Maintenance','كماليات':'Accessories','بتعيش':'Lasts','الكماليات بتفضل في المصروف، بس مش بتدخل في تكلفة الكيلو.':'Accessories stay in the spending but are left out of the cost per km.','دي المدة اللي بتتوزع عليها في تكلفة الكيلو. سيبها فاضية تاخد المقترح.':'The cost per km spreads it over this life. Leave it empty to take the suggestion.','التطبيق خمّن التصنيف من الاسم، غيّره لو مش مظبوط. والمدة دي اللي بتتوزع عليها في تكلفة الكيلو.':'The type was guessed from the name; change it if it is wrong. The cost per km spreads it over this life.','+ مهمة جديدة':'+ New task','مهمة':'Task','اتضافت':'Added','التكلفة التقريبية':'Estimated cost','التكلفة التقريبية (جنيه)':'Estimated cost (EGP)','من غير سعر':'without a price','القايمة':'List','حسب الورشة':'By workshop','الورشة أو المكان':'Workshop or place','من غير ورشة':'No workshop','سجّلها كصيانة':'Log as service','اختياري':'Optional','متأكد؟ امسح':'Sure? Delete','تعديل المهمة':'Edit task','المهمة':'Task','امسح المهمة':'Delete task','اخفي اللي خلص':'Hide done','اللي خلص (':'Done (','باقي':'Left','خلص':'Done','اكتب فوق الحاجات اللي عاوز تعملها في العربية دي.':'Write above what you want to do on this car.','دوس على النجمة جنب أي حاجة عشان تحطها في الزيارة الجاية.':'Tap the star next to anything to put it in the next visit.','شكل التطبيق':'App layout','الأساسي':'Classic','الخط الزمني':'Timeline','السجل':'Log','التقارير':'Reports','التذكيرات':'Reminders','المزيد':'More','إضافة':'Add',
   'تفويلة':'Fill-up','اختار العربية':'Choose a car','امسح التفويلة':'Delete fill-up','الاستهلاك':'Consumption','ل/100':'L/100','آخر عداد':'Odometer','لسه مفيش قراءة عداد':'No odometer reading yet',
   'التفويلة الجاية تقريبًا':'Next fill-up, roughly','على عداد ~':'at ~','بمتوسط':'averaging','كم/يوم':'km/day','بنزين':'Fuel','· صيانة':'· maintenance','عداد':'odometer','اعرض الأقدم':'Show older',
-'اخفي':'Hide','اتخفى، والميعاد لسه في التذكيرات':'Hidden — it is still in Reminders',
+'اخفي':'Hide','اتخفى، والميعاد لسه في الصيانة':'Hidden — it is still in Maintenance',
   'الأرقام عن أنهي فترة؟':'Numbers for which period?',
   'تفويلة ·':'Fill-up ·','فُل تانك':'Full tank','ج/كم':'EGP/km',
   'دوس على + تحت عشان تسجّل أول تفويلة أو صيانة.':'Tap + below to log your first fill-up or service.','متزامن':'Synced','المزامنة مقفولة':'Sync is off','بيتزامن…':'Syncing…',
