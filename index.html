@@ -1395,8 +1395,20 @@ applyLayout();
 $('laySeg').onclick=e=>{const b=e.target.closest('[data-lay]');if(!b)return;layout=b.dataset.lay;ls('layout',layout);applyLayout();render();renderSettings();scrollTo(0,0)};
 
 // ---- sheets ----
-function openS(id){document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');$(id).scrollTop=0;$('scrim').classList.add('on')}
-function closeS(){document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));$('scrim').classList.remove('on')}
+// sheets remember where they were opened from, so Back steps out one sheet at a time
+let sheetStack=[];
+function openS(id){document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');$(id).scrollTop=0;$('scrim').classList.add('on');
+  const i=sheetStack.indexOf(id);if(i>=0)sheetStack.length=i+1;else sheetStack.push(id)}
+function closeS(){document.querySelectorAll('.sheet.on').forEach(s=>s.classList.remove('on'));$('scrim').classList.remove('on');sheetStack=[]}
+// what Back does inside the app; false means there's nothing left to step out of
+function goBack(){
+  if(document.querySelector('.sheet.on')){sheetStack.pop();const up=sheetStack.at(-1);
+    if(up==='setSheet')openSettings();else if(up==='refSheet'){renderRef();openS(up)}else if(up)openS(up);else closeS();return true}
+  if(layout==='tl'&&tab!=='hist'){tab='hist';ls('tab',tab);applyLayout();render();scrollTo(0,0);return true}
+  return false}
+// the phone's Back button: keep one extra history entry, and only leave the app when there's nothing to close
+try{history.pushState({petrol:1},'')}catch(_){}
+addEventListener('popstate',()=>{if(goBack())history.pushState({petrol:1},'');else history.back()});
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
 
 // ---- fill form (add + edit) ----
@@ -1760,7 +1772,7 @@ $('savePrice').onclick=()=>{const p=Number($('price').value),p5=Number($('price9
 $('fab').onclick=()=>openFill(null);
 $('setBtn').onclick=openSettings;
 $('scrim').onclick=closeS;
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.sheet.on'))goBack()});
 
 // ---- storage (data lives on this phone) ----
 // v1 data had one price per car and no full/partial flag: old fills take the car's price and count as full tanks.
