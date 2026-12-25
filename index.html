@@ -963,22 +963,6 @@ html{padding-top:0}
 <rect x="100" y="48" width="36" height="12" rx="4" fill="url(#gSil)"/><rect x="66" y="18" width="16" height="14" rx="3" fill="url(#gSil)"/>
 <path d="M142 56c3 4 4 6 4 8a4 4 0 0 1-8 0c0-2 1-4 4-8z" fill="#5FA6E0"/>
 </symbol>
-<symbol id="ill-ins" viewBox="0 0 160 110">
-<ellipse cx="80" cy="101" rx="40" ry="4.5" fill="#000" opacity=".12"/>
-<rect x="38" y="12" width="70" height="86" rx="6" fill="url(#gCard)" stroke="#C9D2DC"/>
-<path d="M48 26h40M48 34h50M48 42h30" stroke="#AEB8C4" stroke-width="3" stroke-linecap="round"/>
-<path d="M104 40l22 8v16c0 14-10 22-22 27-12-5-22-13-22-27V48z" fill="url(#gBlue)" stroke="#1D4E8C"/>
-<path d="M94 64l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-</symbol>
-<symbol id="ill-insp" viewBox="0 0 160 110">
-<ellipse cx="80" cy="101" rx="40" ry="4.5" fill="#000" opacity=".12"/>
-<rect x="44" y="14" width="72" height="86" rx="7" fill="#B8875A"/>
-<rect x="50" y="22" width="60" height="72" rx="3" fill="#FFFFFF"/>
-<rect x="66" y="8" width="28" height="12" rx="4" fill="url(#gSil)"/>
-<g stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M56 36l4 4 7-7M56 54l4 4 7-7M56 72l4 4 7-7" stroke="#2E8B57" stroke-width="3"/>
-<path d="M74 37h28M74 55h24M74 73h26" stroke="#AEB8C4" stroke-width="3"/></g>
-</symbol>
 <symbol id="ill-bulb" viewBox="0 0 160 110">
 <ellipse cx="80" cy="101" rx="30" ry="4" fill="#000" opacity=".1"/>
 <circle cx="80" cy="44" r="40" fill="#FFE9A8" opacity=".45"/>
@@ -1580,7 +1564,7 @@ function renderCompare(){
 
 const money=v=>`<span class="n">${fmt(v,v%1?2:0)}</span>`;
 // little pictures for the reminder cards, picked from the name
-const ILL=[[/رخص|license/i,'lic'],[/تأمين|insurance/i,'ins'],[/فحص|inspection/i,'insp'],[/شحن.*تكييف|فريون|freon|refrigerant|a\/c gas/i,'acgas'],[/مساعد|shock|damper/i,'shock'],[/مساح|wiper/i,'wiper'],[/ترصيص|زواي|ميزان|alignment|balanc/i,'align'],[/طلمب|pump/i,'pump'],[/لمب|نور|bulb|light/i,'bulb'],[/شكمان|exhaust|muffler/i,'exhaust'],[/قاعد|قواعد|mount/i,'mount'],[/دركسيون|دريكسيون|steering/i,'steer'],[/دبرياج|clutch/i,'clutch'],[/MAF|حساس هوا|حساس الهوا/i,'maf'],[/غسيل|غسل|wash/i,'wash'],[/زيت فرامل|brake fluid/i,'brakef'],[/فتيس|gear|transmission|atf/i,'atf'],[/تكييف|cabin|a\/c/i,'cabin'],
+const ILL=[[/رخص|license/i,'lic'],[/شحن.*تكييف|فريون|freon|refrigerant|a\/c gas/i,'acgas'],[/مساعد|shock|damper/i,'shock'],[/مساح|wiper/i,'wiper'],[/ترصيص|زواي|ميزان|alignment|balanc/i,'align'],[/طلمب|pump/i,'pump'],[/لمب|نور|bulb|light/i,'bulb'],[/شكمان|exhaust|muffler/i,'exhaust'],[/قاعد|قواعد|mount/i,'mount'],[/دركسيون|دريكسيون|steering/i,'steer'],[/دبرياج|clutch/i,'clutch'],[/MAF|حساس هوا|حساس الهوا/i,'maf'],[/غسيل|غسل|wash/i,'wash'],[/زيت فرامل|brake fluid/i,'brakef'],[/فتيس|gear|transmission|atf/i,'atf'],[/تكييف|cabin|a\/c/i,'cabin'],
  [/فلتر زيت|oil filter/i,'oilf'],[/فلتر بنزين|fuel filter/i,'fuelf'],[/زيت|oil/i,'dip'],[/فلتر|filter/i,'air'],[/موبين|coil/i,'coil'],[/سلوك|lead|wire/i,'leads'],[/رشاش|injector/i,'inj'],[/بوجيه|spark/i,'spark'],[/بطاري|battery/i,'bat'],
  [/كاتين|timing/i,'timing'],[/سير|belt|دينامو/i,'belt'],[/طنابير|طنبور|disc|rotor/i,'disc'],[/تيل|فرامل|brake|pad/i,'pads'],
  [/كاوتش|إطار|tire|tyre/i,'tire'],[/ر[اي]?دياتير|مياه|مياة|coolant|antifreeze/i,'cool']];
