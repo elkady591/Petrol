@@ -652,6 +652,10 @@ html{padding-top:0}
 </nav>
 <!-- maintenance card pictures (drawn for this app) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF4FB"/><stop offset=".5" stop-color="#C6DDEE"/><stop offset="1" stop-color="#8FB2CC"/></linearGradient>
+<radialGradient id="gCone" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#6A7582"/><stop offset="1" stop-color="#1A2027"/></radialGradient>
+<linearGradient id="gScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2B4F7E"/><stop offset="1" stop-color="#0F1E33"/></linearGradient>
+<linearGradient id="gSeat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9A6744"/><stop offset="1" stop-color="#4E3020"/></linearGradient>
 <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD866"/><stop offset=".55" stop-color="#F2B11E"/><stop offset="1" stop-color="#B97A08"/></linearGradient>
 <linearGradient id="gRodH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".45" stop-color="#B9C1CA"/><stop offset="1" stop-color="#7D8793"/></linearGradient>
 <linearGradient id="gOilH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A4A12"/><stop offset="1" stop-color="#C98522"/></linearGradient>
@@ -1035,6 +1039,188 @@ html{padding-top:0}
 <rect x="94" y="40" width="10" height="6" rx="1" fill="url(#gSil)"/><rect x="94" y="52" width="10" height="6" rx="1" fill="url(#gSil)"/><rect x="94" y="64" width="10" height="6" rx="1" fill="url(#gSil)"/>
 <path d="M130 26l-12 20h10l-6 18 18-24h-10l6-14z" fill="#FFD447" stroke="#D9A420" stroke-width="1.2"/>
 <path d="M64 38v36" stroke="#fff" stroke-width="2" opacity=".18" stroke-linecap="round"/>
+</symbol>
+<symbol id="ill-lamp" viewBox="0 0 160 110">
+<ellipse cx="80" cy="101" rx="58" ry="4.5" fill="#000" opacity=".1"/>
+<path d="M20 44c0-16 14-26 42-26h54c16 0 26 11 26 28v10c0 20-15 34-38 34H52c-19 0-32-15-32-34z" fill="url(#gBat)"/>
+<path d="M27 46c0-12 12-20 35-20h52c12 0 21 8 21 21v8c0 16-12 27-32 27H54c-16 0-27-12-27-27z" fill="url(#gGlass)"/>
+<circle cx="62" cy="54" r="21" fill="url(#gRim)"/><circle cx="62" cy="54" r="14" fill="#DDE3E9"/>
+<circle cx="62" cy="54" r="8" fill="#FFF6D6" stroke="#E0B640" stroke-width="2"/>
+<circle cx="110" cy="52" r="14" fill="url(#gRim)"/><circle cx="110" cy="52" r="6" fill="#FFF6D6" stroke="#E0B640" stroke-width="1.5"/>
+<rect x="38" y="76" width="84" height="5" rx="2.5" fill="#F2A33A"/>
+<path d="M40 33c12-4 32-5 52-4" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75" fill="none"/>
+</symbol>
+<symbol id="ill-spk" viewBox="0 0 160 110">
+<ellipse cx="80" cy="102" rx="40" ry="4" fill="#000" opacity=".1"/>
+<circle cx="80" cy="54" r="44" fill="url(#gTire)"/><circle cx="80" cy="54" r="38" fill="#2A323B"/>
+<circle cx="80" cy="54" r="34" fill="url(#gCone)"/>
+<circle cx="80" cy="54" r="24" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
+<circle cx="80" cy="54" r="14" fill="url(#gRim)"/><circle cx="76" cy="50" r="4" fill="#fff" opacity=".7"/>
+<circle cx="51" cy="25" r="2.5" fill="#C9D0D7"/><circle cx="109" cy="25" r="2.5" fill="#C9D0D7"/><circle cx="51" cy="83" r="2.5" fill="#C9D0D7"/><circle cx="109" cy="83" r="2.5" fill="#C9D0D7"/>
+<path d="M134 40q8 14 0 28M143 32q13 22 0 44M26 40q-8 14 0 28M17 32q-13 22 0 44" stroke="#2E6FB8" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75"/>
+</symbol>
+<symbol id="ill-screen" viewBox="0 0 160 110">
+<ellipse cx="80" cy="101" rx="48" ry="4.5" fill="#000" opacity=".1"/>
+<rect x="70" y="86" width="20" height="10" rx="2" fill="url(#gSil)"/>
+<rect x="26" y="14" width="108" height="76" rx="9" fill="url(#gBat)"/>
+<rect x="32" y="20" width="96" height="64" rx="4" fill="url(#gScr)"/>
+<rect x="38" y="26" width="40" height="52" rx="3" fill="#3FA06B"/>
+<path d="M42 72c10-8 6-20 18-24s10-14 14-18" stroke="#F5F7FA" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="61" cy="47" r="4" fill="#E25A4B"/>
+<rect x="84" y="26" width="38" height="24" rx="3" fill="#F2B11E"/><path d="M98 31l12 7-12 7z" fill="#fff"/>
+<rect x="84" y="54" width="18" height="24" rx="3" fill="#E25A4B"/><rect x="104" y="54" width="18" height="24" rx="3" fill="#2E6FB8"/>
+<path d="M89 66h8M93 62v8" stroke="#fff" stroke-width="2"/><path d="M109 62h8M109 66h8M109 70h8" stroke="#fff" stroke-width="1.6"/>
+<path d="M32 20h56L56 84H32z" fill="#fff" opacity=".07"/>
+</symbol>
+<symbol id="ill-key" viewBox="0 0 160 110">
+<ellipse cx="82" cy="100" rx="58" ry="4.5" fill="#000" opacity=".1"/>
+<circle cx="30" cy="30" r="12" fill="none" stroke="#D9A420" stroke-width="4"/>
+<rect x="86" y="50" width="16" height="18" rx="3" fill="url(#gSil)"/>
+<path d="M101 53h38l5 6-5 6h-7l-3 4-3-4h-4l-3 4-3-4h-15z" fill="url(#gRodH)" stroke="#7D8793" stroke-width="1"/>
+<path d="M104 59h30" stroke="#7D8793" stroke-width="1.2"/>
+<rect x="24" y="32" width="66" height="60" rx="22" fill="url(#gBat)"/>
+<path d="M32 40c8-5 24-6 40-3" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".25" fill="none"/>
+<circle cx="57" cy="40" r="2.2" fill="#FF6B5C"/>
+<circle cx="44" cy="54" r="9" fill="url(#gRub)" stroke="#6B7785"/><circle cx="70" cy="54" r="9" fill="url(#gRub)" stroke="#6B7785"/>
+<rect x="38" y="68" width="38" height="14" rx="7" fill="url(#gRub)" stroke="#6B7785"/>
+<rect x="40.5" y="54" width="7" height="5.5" rx="1" fill="#fff"/><path d="M41.8 54v-2.2a2.2 2.2 0 0 1 4.4 0V54" stroke="#fff" stroke-width="1.4" fill="none"/>
+<rect x="66.5" y="54" width="7" height="5.5" rx="1" fill="#fff"/><path d="M67.8 54v-2.2a2.2 2.2 0 0 1 4.4 0" stroke="#fff" stroke-width="1.4" fill="none"/>
+<path d="M50 75h14M52 72h10" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+</symbol>
+<symbol id="ill-window" viewBox="0 0 160 110">
+<ellipse cx="78" cy="101" rx="58" ry="4.5" fill="#000" opacity=".1"/>
+<path d="M28 56l22-38h70c7 0 12 5 12 12v26z" fill="url(#gBat)"/>
+<path d="M38 54l17-30h61c3 0 6 3 6 6v24z" fill="url(#gGlass)"/>
+<path d="M66 28l-15 24M80 28l-15 24" stroke="#fff" stroke-width="3" opacity=".55"/>
+<path d="M22 54h114v34c0 6-4 10-10 10H32c-6 0-10-4-10-10z" fill="url(#gCan)"/>
+<path d="M28 62h102" stroke="#fff" stroke-width="2" opacity=".25"/>
+<rect x="98" y="68" width="24" height="7" rx="3.5" fill="url(#gSil)"/>
+<path d="M148 16l8 10h-16z" fill="#2E8B57"/><path d="M148 48l8-10h-16z" fill="#2E8B57"/>
+</symbol>
+<symbol id="ill-paint" viewBox="0 0 160 110">
+<ellipse cx="74" cy="102" rx="46" ry="4" fill="#000" opacity=".1"/>
+<path d="M56 8h30l-3 28H59z" fill="url(#gTank)" stroke="#9AA4AF" stroke-width="1.2"/>
+<path d="M58.6 20h24.8l-1.7 15H60.3z" fill="#E25A4B"/>
+<rect x="64" y="34" width="14" height="8" fill="url(#gSil)"/>
+<path d="M60 42h56c6 0 10 4 10 9s-4 9-10 9H82l-7 34c-1 6-13 6-14 0l-5-34h-6c-5 0-9-4-9-9s4-9 9-9z" fill="url(#gSil)" stroke="#7C8691" stroke-width="1.2"/>
+<rect x="124" y="46" width="10" height="10" rx="2" fill="url(#gHex)"/>
+<path d="M86 62c9 3 12 12 9 24" stroke="#4A5562" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<path d="M54 46h50" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+<g fill="#E25A4B"><circle cx="140" cy="51" r="3"/><circle cx="145" cy="45" r="2.4" opacity=".8"/><circle cx="147" cy="56" r="2.4" opacity=".8"/><circle cx="152" cy="41" r="2" opacity=".6"/><circle cx="154" cy="51" r="2.6" opacity=".7"/><circle cx="152" cy="61" r="2" opacity=".6"/><circle cx="157" cy="46" r="1.5" opacity=".4"/></g>
+</symbol>
+<symbol id="ill-seat" viewBox="0 0 160 110">
+<ellipse cx="84" cy="101" rx="50" ry="4.5" fill="#000" opacity=".1"/>
+<rect x="58" y="90" width="58" height="6" rx="2" fill="url(#gSil)"/>
+<rect x="45" y="18" width="2.5" height="8" fill="#9AA4AF"/><rect x="53" y="18" width="2.5" height="8" fill="#9AA4AF"/>
+<path d="M52 80L40 36c-2-8 3-14 11-14h6c7 0 11 4 13 11l12 47z" fill="url(#gSeat)"/>
+<rect x="36" y="4" width="28" height="16" rx="7" fill="url(#gSeat)"/>
+<path d="M44 86c0-8 5-12 12-12h60c8 0 12 4 12 11v2c0 4-3 6-7 6H50c-4 0-6-3-6-7z" fill="url(#gSeat)"/>
+<path d="M55 32l11 42M60 80h60" stroke="#D2A679" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+<path d="M46 30c2-4 6-5 10-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".3" fill="none"/>
+</symbol>
+<symbol id="ill-wheel" viewBox="0 0 160 110">
+<ellipse cx="80" cy="102" rx="42" ry="4" fill="#000" opacity=".12"/>
+<circle cx="80" cy="54" r="45" fill="url(#gTire)"/>
+<circle cx="80" cy="54" r="33" fill="url(#gRim)"/>
+<g fill="#2A323B"><ellipse cx="80" cy="31" rx="6" ry="10"/><ellipse cx="80" cy="31" rx="6" ry="10" transform="rotate(72 80 54)"/><ellipse cx="80" cy="31" rx="6" ry="10" transform="rotate(144 80 54)"/><ellipse cx="80" cy="31" rx="6" ry="10" transform="rotate(216 80 54)"/><ellipse cx="80" cy="31" rx="6" ry="10" transform="rotate(288 80 54)"/></g>
+<circle cx="80" cy="54" r="11" fill="url(#gSil)" stroke="#7C8691"/>
+<g fill="#6B757F"><circle cx="80" cy="47" r="1.8"/><circle cx="86.7" cy="51.8" r="1.8"/><circle cx="84.1" cy="59.7" r="1.8"/><circle cx="75.9" cy="59.7" r="1.8"/><circle cx="73.3" cy="51.8" r="1.8"/></g>
+<path d="M52 34a34 34 0 0 1 20-12" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6" fill="none"/>
+</symbol>
+<symbol id="ill-mirror" viewBox="0 0 160 110">
+<ellipse cx="82" cy="101" rx="52" ry="4.5" fill="#000" opacity=".1"/>
+<path d="M112 70l22 18h-16l-16-10z" fill="url(#gBat)"/>
+<path d="M28 42c0-15 12-24 32-24h42c15 0 24 11 24 26v8c0 17-13 30-32 30H56c-17 0-28-13-28-28z" fill="url(#gCan)"/>
+<path d="M36 44c0-11 9-18 24-18h38c11 0 18 8 18 19v5c0 13-10 23-25 23H60c-14 0-24-10-24-23z" fill="url(#gGlass)"/>
+<path d="M54 30l-8 36M68 28l-12 44" stroke="#fff" stroke-width="3" opacity=".6"/>
+<path d="M40 78c18 6 46 6 64 0" stroke="#F2A33A" stroke-width="3" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="ill-horn" viewBox="0 0 160 110">
+<ellipse cx="80" cy="101" rx="48" ry="4.5" fill="#000" opacity=".1"/>
+<rect x="36" y="82" width="9" height="14" rx="1.5" fill="url(#gSil)"/>
+<path d="M84 44l42-20v64l-42-20z" fill="url(#gCal)"/>
+<ellipse cx="126" cy="56" rx="7" ry="32" fill="#7A2118"/><ellipse cx="126" cy="56" rx="4" ry="26" fill="#4E140F"/>
+<circle cx="60" cy="56" r="31" fill="url(#gCal)"/>
+<circle cx="60" cy="56" r="21" fill="none" stroke="#8E2A20" stroke-width="3"/>
+<circle cx="60" cy="56" r="11" fill="url(#gSil)"/>
+<path d="M42 36a24 24 0 0 1 14-8" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".5" fill="none"/>
+<path d="M140 40q7 16 0 32M148 32q12 24 0 48" stroke="#E25A4B" stroke-width="3" stroke-linecap="round" fill="none" opacity=".75"/>
+</symbol>
+<symbol id="ill-fuelg" viewBox="0 0 160 110">
+<ellipse cx="80" cy="102" rx="40" ry="4" fill="#000" opacity=".1"/>
+<circle cx="80" cy="56" r="43" fill="url(#gBat)"/>
+<circle cx="80" cy="56" r="36" fill="#141A20"/>
+<path d="M52 66A30 30 0 1 1 108 66" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="3 7.4"/>
+<path d="M52 66A30 30 0 0 1 51 47" stroke="#E25A4B" stroke-width="4" fill="none"/>
+<text x="50" y="82" fill="#E25A4B" font-size="12" font-weight="700" font-family="sans-serif" direction="ltr" text-anchor="middle">E</text>
+<text x="110" y="82" fill="#fff" font-size="12" font-weight="700" font-family="sans-serif" direction="ltr" text-anchor="middle">F</text>
+<path d="M80 56L102 38" stroke="#F2A33A" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="80" cy="56" r="6" fill="url(#gSil)"/>
+<rect x="75" y="72" width="9" height="13" rx="1" fill="#fff"/><path d="M84 75h3v8h2" stroke="#fff" stroke-width="1.6" fill="none"/><rect x="76.5" y="74" width="6" height="4" fill="#141A20"/>
+</symbol>
+<symbol id="ill-gauge" viewBox="0 0 160 110">
+<ellipse cx="80" cy="101" rx="58" ry="4.5" fill="#000" opacity=".1"/>
+<rect x="14" y="20" width="132" height="76" rx="34" fill="url(#gBat)"/>
+<circle cx="50" cy="58" r="29" fill="#141A20" stroke="#C9D0D7" stroke-width="2.5"/>
+<circle cx="110" cy="58" r="29" fill="#141A20" stroke="#C9D0D7" stroke-width="2.5"/>
+<path d="M33 72A22 22 0 1 1 67 72M93 72A22 22 0 1 1 127 72" stroke="#fff" stroke-width="4" fill="none" stroke-dasharray="1.6 5"/>
+<path d="M62 50A14 14 0 0 1 64 58M122 50A14 14 0 0 1 124 58" stroke="#E25A4B" stroke-width="3" fill="none"/>
+<path d="M50 58L38 42" stroke="#F2A33A" stroke-width="3" stroke-linecap="round"/><path d="M110 58L125 47" stroke="#F2A33A" stroke-width="3" stroke-linecap="round"/>
+<circle cx="50" cy="58" r="4" fill="url(#gSil)"/><circle cx="110" cy="58" r="4" fill="url(#gSil)"/>
+<path d="M30 30c10-6 30-8 50-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".2" fill="none"/>
+</symbol>
+<symbol id="ill-thermo" viewBox="0 0 160 110">
+<ellipse cx="74" cy="101" rx="42" ry="4.5" fill="#000" opacity=".1"/>
+<path d="M56 60V26h36v34" stroke="#A3ADB8" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<rect x="66" y="66" width="16" height="28" rx="5" fill="url(#gRing)"/>
+<ellipse cx="74" cy="62" rx="38" ry="11" fill="url(#gSil)" stroke="#7C8691"/>
+<ellipse cx="74" cy="60" rx="20" ry="5.5" fill="url(#gHex)"/>
+<path d="M58 70l32 4-32 4 32 4-32 4 32 4" stroke="#B87333" stroke-width="3" fill="none" stroke-linecap="round"/>
+<rect x="128" y="18" width="10" height="46" rx="5" fill="#fff" stroke="#9AA4AF" stroke-width="1.5"/>
+<rect x="131" y="34" width="4" height="34" fill="#E25A4B"/><circle cx="133" cy="72" r="9" fill="#E25A4B"/>
+</symbol>
+<symbol id="ill-seal" viewBox="0 0 160 110">
+<ellipse cx="80" cy="101" rx="56" ry="4" fill="#000" opacity=".1"/>
+<rect x="24" y="16" width="112" height="74" rx="20" fill="none" stroke="#1F262D" stroke-width="12"/>
+<rect x="24" y="16" width="112" height="74" rx="20" fill="none" stroke="#4A535D" stroke-width="5"/>
+<rect x="21" y="13" width="118" height="80" rx="23" fill="none" stroke="#6B7785" stroke-width="1.2" opacity=".7"/>
+<path d="M40 30c16-4 50-4 80 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".25" fill="none"/>
+</symbol>
+<symbol id="ill-arm" viewBox="0 0 160 110">
+<ellipse cx="80" cy="101" rx="56" ry="4.5" fill="#000" opacity=".1"/>
+<path d="M30 30L116 56L30 84" stroke="#5D666F" stroke-width="16" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M30 30L116 56L30 84" stroke="#A3ADB8" stroke-width="11" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M34 28L112 52" stroke="#E3E8ED" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="30" cy="30" r="13" fill="url(#gRub)"/><circle cx="30" cy="30" r="6" fill="url(#gSil)"/>
+<circle cx="30" cy="84" r="13" fill="url(#gRub)"/><circle cx="30" cy="84" r="6" fill="url(#gSil)"/>
+<circle cx="118" cy="56" r="13" fill="url(#gRub)"/><rect x="128" y="50" width="20" height="12" rx="3" fill="url(#gHex)"/><circle cx="118" cy="56" r="6" fill="url(#gRim)"/>
+</symbol>
+<symbol id="ill-badge" viewBox="0 0 160 110">
+<ellipse cx="80" cy="101" rx="52" ry="4.5" fill="#000" opacity=".1"/>
+<path d="M28 16h104v54l-26 26H28z" fill="url(#gPaperW)" stroke="#C8D1DB" stroke-width="1.5"/>
+<path d="M132 70l-26 26c3-10 1-19-4-24 9 3 19 1 30-2z" fill="url(#gSil)" stroke="#9AA4AF"/>
+<path d="M80 28l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="url(#gRing)" stroke="#B97A08" stroke-width="1"/>
+<path d="M76 36l-3 6" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+</symbol>
+<symbol id="ill-tow" viewBox="0 0 160 110">
+<ellipse cx="80" cy="101" rx="56" ry="4.5" fill="#000" opacity=".1"/>
+<rect x="16" y="58" width="86" height="18" rx="3" fill="url(#gBat)"/>
+<path d="M20 61h78" stroke="#fff" stroke-width="2" opacity=".2"/>
+<path d="M96 46h22v38H96z" fill="url(#gBat)"/>
+<rect x="110" y="34" width="9" height="14" fill="url(#gSil)"/>
+<circle cx="114.5" cy="28" r="14" fill="url(#gRim)"/><path d="M106 22a9 9 0 0 1 6-5" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8" fill="none"/>
+<circle cx="40" cy="67" r="7" fill="none" stroke="#C9D0D7" stroke-width="2.2"/><circle cx="40" cy="67" r="3.5" fill="#0E1318"/>
+<path d="M62 76v10a6 6 0 0 0 12 0v-3" stroke="#9AA4AF" stroke-width="3" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="ill-door" viewBox="0 0 160 110">
+<ellipse cx="80" cy="101" rx="56" ry="4.5" fill="#000" opacity=".1"/>
+<path d="M38 14l84 12v62l-84 6z" fill="url(#gCan)"/>
+<path d="M43 19l74 10v22l-74-4z" fill="url(#gGlass)"/>
+<path d="M60 24l-8 22M74 26l-8 22" stroke="#fff" stroke-width="2.5" opacity=".5"/>
+<path d="M48 58l62 4v8l-62-3z" fill="url(#gBat)"/>
+<rect x="56" y="50" width="16" height="5" rx="2" fill="url(#gSil)"/>
+<ellipse cx="92" cy="80" rx="11" ry="7" fill="#2A323B"/><ellipse cx="92" cy="80" rx="5" ry="3" fill="#4A5562"/>
+<path d="M26 94h108l-6 6H32z" fill="url(#gSil)"/>
 </symbol>
 <symbol id="ill-wrench" viewBox="0 0 160 110">
 <ellipse cx="82" cy="98" rx="50" ry="5" fill="#000" opacity=".1"/>
@@ -1579,10 +1765,10 @@ function renderCompare(){
 
 const money=v=>`<span class="n">${fmt(v,v%1?2:0)}</span>`;
 // little pictures for the reminder cards, picked from the name
-const ILL=[[/رخص|license/i,'lic'],[/شحن.*تكييف|فريون|freon|refrigerant|a\/c gas/i,'acgas'],[/مساعد|shock|damper/i,'shock'],[/مساح|wiper/i,'wiper'],[/ترصيص|زواي|ميزان|alignment|balanc/i,'align'],[/طلمب|pump/i,'pump'],[/لمب|نور|bulb|light/i,'bulb'],[/شكمان|البيئ|exhaust|muffler|catalyt/i,'exhaust'],[/كهرب|ضفير|أسلاك|اسلاك|electric|wiring/i,'elec'],[/قاعد|قواعد|mount/i,'mount'],[/دركسيون|دريكسيون|steering/i,'steer'],[/دبرياج|clutch/i,'clutch'],[/MAF|حساس هوا|حساس الهوا/i,'maf'],[/غسيل|غسل|wash/i,'wash'],[/زيت فرامل|brake fluid/i,'brakef'],[/فتيس|gear|transmission|atf/i,'atf'],[/تكييف|cabin|a\/c/i,'cabin'],
+const ILL=[[/رخص|ترخيص|license/i,'lic'],[/شحن.*تكييف|فريون|كباس|compressor|freon|refrigerant|a\/c gas/i,'acgas'],[/مساعد|shock|damper/i,'shock'],[/مساح|wiper/i,'wiper'],[/ترصيص|زواي|ميزان|alignment|balanc/i,'align'],[/طلمب|pump/i,'pump'],[/ترموستات|thermostat/i,'thermo'],[/لمب|نور|(^|\s)ليد|\bled\b|bulb|light/i,'bulb'],[/فانوس|فوانيس|اشار|إشار|باغ|رمش|شبور|شابور|headlamp|indicator/i,'lamp'],[/^داير|زجاج|شباك|شبابيك|وحد[ةه] (ال)?رفع|فامي|window|tint/i,'window'],[/مرا[ةهي]|مرآ|mirror/i,'mirror'],[/ريموت|مفتاح|(^|[\sل])لوك|كالون|قفل|remote|\bkeys?\b/i,'key'],[/شكمان|البيئ|exhaust|muffler|catalyt/i,'exhaust'],[/كهرب|ضفير|أسلاك|اسلاك|ولاع|فيوز|شاحن|electric|wiring|fuse|charger/i,'elec'],[/(^|[\sل])شاش|android|carplay|داش ?كام|dash ?cam|screen/i,'screen'],[/سماع|ساوند|سوند|ايريال|راديو|بلوتوث|اغاني|speaker|audio|radio/i,'spk'],[/كلاكس|horn/i,'horn'],[/تانك|كانستر|مؤشر البنزين|fuel gauge|tank/i,'fuelg'],[/عداد|cluster|speedo/i,'gauge'],[/جرار|tow|hitch/i,'tow'],[/قاعد|قواعد|mount/i,'mount'],[/دركسيون|دريكسيون|طار[ةه]|steering/i,'steer'],[/دبرياج|clutch/i,'clutch'],[/MAF|حساس هوا|حساس الهوا|بواب[ةه]|throttle/i,'maf'],[/زيت فرامل|brake fluid/i,'brakef'],[/فتيس|gear|transmission|atf/i,'atf'],[/تكييف|cabin|a\/c/i,'cabin'],[/غسيل|غسل|تنظيف الموتور|wash/i,'wash'],
  [/فلتر زيت|oil filter/i,'oilf'],[/فلتر بنزين|fuel filter/i,'fuelf'],[/زيت|oil/i,'dip'],[/فلتر|filter/i,'air'],[/موبين|coil/i,'coil'],[/سلوك|lead|wire/i,'leads'],[/رشاش|injector/i,'inj'],[/بوجيه|spark/i,'spark'],[/بطاري|battery/i,'bat'],
- [/كاتين|timing/i,'timing'],[/سير|belt|دينامو/i,'belt'],[/طنابير|طنبور|disc|rotor/i,'disc'],[/تيل|فرامل|brake|pad/i,'pads'],
- [/كاوتش|إطار|tire|tyre/i,'tire'],[/ر[اي]?دياتير|مياه|مياة|coolant|antifreeze/i,'cool']];
+ [/كاتين|كام[ةه]|timing|camshaft/i,'timing'],[/سير|belt|دينامو/i,'belt'],[/طنابير|طنبور|disc|rotor/i,'disc'],[/تيل|فرامل|brake|pad/i,'pads'],[/فرش|كرسي|مخدع|سقف|شماس|تابلوه|حامل الاكواب|منظم|seat|interior/i,'seat'],[/سمكر|دوكو|رش|سكرين|تلميع العربي|اكصدام|رفرف|كارتير|paint|bumper/i,'paint'],[/طاس|جنط|جنوط|مسامير العجل|بلف|hubcap|\brims?\b/i,'wheel'],[/داير|التراب|جوان|seal|gasket/i,'seal'],
+ [/كاوتش|إطار|tire|tyre/i,'tire'],[/مقص|جلب|عفش|بارات|control arm|bushing/i,'arm'],[/لوجو|كلمة|لزق|ستيكر|كربون|سكوتش|logo|sticker|badge/i,'badge'],[/باب|ابواب|أبواب|مسوجر|door/i,'door'],[/ر[اي]?دياتير|مياه|مياة|coolant|antifreeze/i,'cool']];
 const illFor=(name,stamp='')=>`<svg viewBox="0 0 160 110" aria-hidden="true"><use href="#ill-${(ILL.find(([re])=>re.test(name))||[0,'wrench'])[1]}"/>${stamp}</svg>`;
 const tickSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 // the car license: days until it expires
