@@ -183,6 +183,11 @@ h1{font-family:var(--f-display);font-weight:700;font-size:22px;margin:0}
 .mtc.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}.mtc.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line))}
 .mtc .done{position:absolute;top:8px;inset-inline-start:8px;border:1px solid var(--line);background:var(--panel);border-radius:99px;width:30px;height:30px;display:grid;place-items:center;color:var(--good);padding:0}
 .mtc .done svg{width:16px;height:16px}
+.rtc{padding:0;align-content:start}.rtc .rth{border:0;background:transparent;text-align:start;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:12px;width:100%;min-width:0;color:inherit;font:inherit}
+.rtc .rth .ill{width:100%}
+.rtc .sub{font-size:12.5px;color:var(--muted);line-height:1.4}.rtc .sub b{color:var(--ink);font-size:14px}
+.rtc.open{grid-column:1/-1;border-color:var(--accent)}.rtc.open .ill{height:120px}
+.rtc .rtl{border-top:1px dashed var(--line);padding:6px 12px 10px;display:grid;gap:2px}
 .mt{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center}
 .mtb{border:0;background:transparent;padding:0;text-align:start;display:grid;gap:1px;min-width:0}
 .mt .nm{font-weight:600}
@@ -314,10 +319,10 @@ html[dir=ltr] .crow svg{transform:scaleX(-1)}
 input[type=search]{font-size:15px}
 .rt{border-top:1px solid var(--line)}
 .rt:first-child{border:0}
-.rth{width:100%;border:0;background:transparent;text-align:start;padding:10px 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}
-.rth .nm{font-weight:600}
+.rt .rth{width:100%;border:0;background:transparent;text-align:start;padding:10px 2px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline}
+.rt .rth .nm{font-weight:600}
 .rth .cnt{font-size:12px;color:var(--muted);background:var(--soft);border-radius:999px;padding:1px 9px;justify-self:end}
-.rth .sub{font-size:12.5px;color:var(--muted)}
+.rt .rth .sub{font-size:12.5px;color:var(--muted)}
 .rth .sub.end{text-align:end;color:var(--ink);font-weight:600}
 .rth .sub.wide{grid-column:1/-1}
 .rt.open .rth .nm{color:var(--petrol)}
@@ -1021,6 +1026,16 @@ html{padding-top:0}
 <circle cx="46" cy="90" r="10" fill="url(#gTire)"/><circle cx="114" cy="90" r="10" fill="url(#gTire)"/>
 <g fill="#fff" stroke="#9FC6E8" stroke-width="1.5"><circle cx="40" cy="28" r="9"/><circle cx="56" cy="20" r="7"/><circle cx="100" cy="24" r="8"/><circle cx="118" cy="32" r="6"/><circle cx="78" cy="16" r="5"/></g>
 </symbol>
+<symbol id="ill-elec" viewBox="0 0 160 110">
+<ellipse cx="80" cy="100" rx="56" ry="4.5" fill="#000" opacity=".1"/>
+<path d="M14 70c20 0 24-30 50-30" fill="none" stroke="#C9382C" stroke-width="5" stroke-linecap="round"/>
+<path d="M14 82c24 0 30-26 50-26" fill="none" stroke="#1F262D" stroke-width="5" stroke-linecap="round"/>
+<path d="M14 94c28 0 34-22 50-22" fill="none" stroke="#E0B640" stroke-width="5" stroke-linecap="round"/>
+<rect x="60" y="32" width="34" height="48" rx="6" fill="url(#gRub)"/>
+<rect x="94" y="40" width="10" height="6" rx="1" fill="url(#gSil)"/><rect x="94" y="52" width="10" height="6" rx="1" fill="url(#gSil)"/><rect x="94" y="64" width="10" height="6" rx="1" fill="url(#gSil)"/>
+<path d="M130 26l-12 20h10l-6 18 18-24h-10l6-14z" fill="#FFD447" stroke="#D9A420" stroke-width="1.2"/>
+<path d="M64 38v36" stroke="#fff" stroke-width="2" opacity=".18" stroke-linecap="round"/>
+</symbol>
 <symbol id="ill-wrench" viewBox="0 0 160 110">
 <ellipse cx="82" cy="98" rx="50" ry="5" fill="#000" opacity=".1"/>
 <path d="M108 14a20 20 0 0 0-24 25L36 87a8 8 0 0 0 12 12l48-48a20 20 0 0 0 25-24l-11 11-11-3-3-11z" fill="url(#gWr)" stroke="#6E7883" stroke-width="1.2"/>
@@ -1564,7 +1579,7 @@ function renderCompare(){
 
 const money=v=>`<span class="n">${fmt(v,v%1?2:0)}</span>`;
 // little pictures for the reminder cards, picked from the name
-const ILL=[[/رخص|license/i,'lic'],[/شحن.*تكييف|فريون|freon|refrigerant|a\/c gas/i,'acgas'],[/مساعد|shock|damper/i,'shock'],[/مساح|wiper/i,'wiper'],[/ترصيص|زواي|ميزان|alignment|balanc/i,'align'],[/طلمب|pump/i,'pump'],[/لمب|نور|bulb|light/i,'bulb'],[/شكمان|exhaust|muffler/i,'exhaust'],[/قاعد|قواعد|mount/i,'mount'],[/دركسيون|دريكسيون|steering/i,'steer'],[/دبرياج|clutch/i,'clutch'],[/MAF|حساس هوا|حساس الهوا/i,'maf'],[/غسيل|غسل|wash/i,'wash'],[/زيت فرامل|brake fluid/i,'brakef'],[/فتيس|gear|transmission|atf/i,'atf'],[/تكييف|cabin|a\/c/i,'cabin'],
+const ILL=[[/رخص|license/i,'lic'],[/شحن.*تكييف|فريون|freon|refrigerant|a\/c gas/i,'acgas'],[/مساعد|shock|damper/i,'shock'],[/مساح|wiper/i,'wiper'],[/ترصيص|زواي|ميزان|alignment|balanc/i,'align'],[/طلمب|pump/i,'pump'],[/لمب|نور|bulb|light/i,'bulb'],[/شكمان|البيئ|exhaust|muffler|catalyt/i,'exhaust'],[/كهرب|ضفير|أسلاك|اسلاك|electric|wiring/i,'elec'],[/قاعد|قواعد|mount/i,'mount'],[/دركسيون|دريكسيون|steering/i,'steer'],[/دبرياج|clutch/i,'clutch'],[/MAF|حساس هوا|حساس الهوا/i,'maf'],[/غسيل|غسل|wash/i,'wash'],[/زيت فرامل|brake fluid/i,'brakef'],[/فتيس|gear|transmission|atf/i,'atf'],[/تكييف|cabin|a\/c/i,'cabin'],
  [/فلتر زيت|oil filter/i,'oilf'],[/فلتر بنزين|fuel filter/i,'fuelf'],[/زيت|oil/i,'dip'],[/فلتر|filter/i,'air'],[/موبين|coil/i,'coil'],[/سلوك|lead|wire/i,'leads'],[/رشاش|injector/i,'inj'],[/بوجيه|spark/i,'spark'],[/بطاري|battery/i,'bat'],
  [/كاتين|timing/i,'timing'],[/سير|belt|دينامو/i,'belt'],[/طنابير|طنبور|disc|rotor/i,'disc'],[/تيل|فرامل|brake|pad/i,'pads'],
  [/كاوتش|إطار|tire|tyre/i,'tire'],[/ر[اي]?دياتير|مياه|مياة|coolant|antifreeze/i,'cool']];
@@ -2106,16 +2121,19 @@ function renderRef(){
   if(!list.length){$('refBody').innerHTML=`<p class="empty">${q?'مفيش صيانة بالاسم ده.':'مفيش صيانات متسجلة للعربية دي.'}</p>`;return}
   if(refView==='date'){$('refBody').innerHTML=`<div class="svs">${svDaysHTML(svDays(list))}</div>`;return}
   const by=new Map();list.forEach(s=>{if(!by.has(s.name))by.set(s.name,[]);by.get(s.name).push(s)});
-  $('refBody').innerHTML=[...by].map(([name,its])=>{
+  $('refBody').innerHTML='<div class="mtg">'+[...by].map(([name,its])=>{
     const last=its[0],odos=its.map(s=>s.odo).filter(o=>o>0).sort((a,b)=>a-b),gaps=odos.slice(1).map((o,i)=>o-odos[i]).filter(g=>g>0);
     // median, so one visit missing from the log doesn't skew the usual interval
     const sg=gaps.sort((a,b)=>a-b),every=sg.length?(sg[(sg.length-1)>>1]+sg[sg.length>>1])/2:NaN,since=last.odo>0&&Number.isFinite(cur)?cur-last.odo:NaN,o=refOpen===name;
-    return `<div class="rt ${o?'open':''}"><button class="rth" type="button" data-rt="${esc(name)}" aria-expanded="${o}">
-      <span class="nm">${esc(name)}</span><span class="cnt"><span class="n">${its.length}</span> ${its.length>2&&its.length<11?'مرات':'مرة'}</span>
-      <span class="sub">آخر مرة ${niceY(last.date)}${last.odo?` · <span class="n">${fmt(last.odo,0)}</span> كم`:''}</span><span class="sub end">${money(svTotal(last))} ج</span>
-      ${Number.isFinite(since)||Number.isFinite(every)?`<span class="sub wide">${Number.isFinite(since)?`من آخر مرة <span class="n">${fmt(since,0)}</span> كم`:''}${Number.isFinite(since)&&Number.isFinite(every)?' · ':''}${Number.isFinite(every)?`بتتعمل كل <span class="n">${fmt(every,0)}</span> كم تقريبًا`:''}</span>`:''}</button>
+    return `<div class="mtc rtc ${o?'open':''}"><button class="rth" type="button" data-rt="${esc(name)}" aria-expanded="${o}">
+      <span class="ill">${illFor(name)}</span><span class="nm">${esc(name)}</span>
+      <span class="sub"><span class="n">${its.length}</span> ${its.length>2&&its.length<11?'مرات':'مرة'} · آخر مرة ${niceY(last.date)}</span>
+      <span class="sub"><b class="n">${money(svTotal(last))}</b> ج${last.odo?` · على <span class="n">${fmt(last.odo,0)}</span>`:''}</span>
+      ${Number.isFinite(since)?`<span class="sub">من آخر مرة <span class="n">${fmt(since,0)}</span> كم</span>`:''}
+      ${Number.isFinite(every)?`<span class="sub">كل <span class="n">${fmt(every,0)}</span> كم تقريبًا</span>`:''}</button>
       ${o?`<div class="rtl">${its.map(s=>`<button class="sv" type="button" data-sv="${esc(s.id)}"><span>${niceY(s.date)}${s.odo?` · <span class="n">${fmt(s.odo,0)}</span> كم`:''}</span><span class="tot">${money(svTotal(s))} ج</span>${s.labor?`<span class="br">${s.parts?`قطع ${money(s.parts)} · `:''}مصنعية ${money(s.labor)}</span>`:''}${s.notes?`<span class="nt">${esc(s.notes)}</span>`:''}</button>`).join('')}
-        <p class="rtt">الإجمالي على ${esc(name)}: ${money(sum(its,svTotal))} ج</p></div>`:''}</div>`}).join('');
+        <p class="rtt">الإجمالي على ${esc(name)}: ${money(sum(its,svTotal))} ج</p></div>`:''}</div>`}).join('')+'</div>';
+  if(refOpen){const el=$('refBody').querySelector('.rtc.open');if(el)el.scrollIntoView({block:'nearest'})}
 }
 $('refOpen').onclick=()=>{refCar=current;refOpen=null;$('refQ').value='';renderRef();openS('refSheet')};
 $('refBack').onclick=openSettings;
