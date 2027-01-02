@@ -187,6 +187,9 @@ h1{font-family:var(--f-display);font-weight:700;font-size:22px;margin:0}
 .rtc .rth .ill{width:100%}
 .rtc .sub{font-size:12.5px;color:var(--muted);line-height:1.4}.rtc .sub b{color:var(--ink);font-size:14px}
 .rtc.open{grid-column:1/-1;border-color:var(--accent)}.rtc.open .ill{height:120px}
+.rdc{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:12px;text-align:start;font:inherit;color:inherit;cursor:pointer}
+.rdc .nt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rdc .dt{color:var(--petrol);font-weight:600}
 .rtc .rtl{border-top:1px dashed var(--line);padding:6px 12px 10px;display:grid;gap:2px}
 .mt{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center}
 .mtb{border:0;background:transparent;padding:0;text-align:start;display:grid;gap:1px;min-width:0}
@@ -2305,7 +2308,7 @@ function renderRef(){
   const q=$('refQ').value.trim(),list=servicesOf(refCar).filter(s=>!q||s.name.includes(q)||s.notes.includes(q)),cur=curOdo(refCar);
   $('refSum').innerHTML=list.length?`<span class="n">${list.length}</span> بند · إجمالي ${money(sum(list,svTotal))} ج`:'';
   if(!list.length){$('refBody').innerHTML=`<p class="empty">${q?'مفيش صيانة بالاسم ده.':'مفيش صيانات متسجلة للعربية دي.'}</p>`;return}
-  if(refView==='date'){$('refBody').innerHTML=`<div class="svs">${svDaysHTML(svDays(list))}</div>`;return}
+  if(refView==='date'){$('refBody').innerHTML=`<div class="mtg">${list.map(s=>`<button class="mtc rtc rdc" type="button" data-sv="${esc(s.id)}"><span class="ill">${illFor(s.name)}</span><span class="nm">${esc(s.name)}</span><span class="sub dt">${niceY(s.date)}${s.odo?` · <span class="n">${fmt(s.odo,0)}</span> كم`:''}</span><span class="sub"><b class="n">${money(svTotal(s))}</b> ج</span>${s.labor?`<span class="sub">${s.parts?`قطع ${money(s.parts)} · `:''}مصنعية ${money(s.labor)}</span>`:''}${s.notes?`<span class="sub nt">${esc(s.notes)}</span>`:''}</button>`).join('')}</div>`;return}
   const by=new Map();list.forEach(s=>{if(!by.has(s.name))by.set(s.name,[]);by.get(s.name).push(s)});
   $('refBody').innerHTML='<div class="mtg">'+[...by].map(([name,its])=>{
     const last=its[0],odos=its.map(s=>s.odo).filter(o=>o>0).sort((a,b)=>a-b),gaps=odos.slice(1).map((o,i)=>o-odos[i]).filter(g=>g>0);
